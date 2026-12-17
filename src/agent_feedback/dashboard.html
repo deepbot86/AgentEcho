@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Agent Feedback · {{project}}</title>
+<style>
+:root{color-scheme:dark;--mint:#58e4ba;--quiet:#a8b5cf;--line:#283650}
+*{box-sizing:border-box}
+body{background:#090f1c;color:#f4f7ff;font:16px/1.55 system-ui,sans-serif;margin:0}
+main{max-width:1120px;padding:4vw 24px;margin:auto}
+header,.route,summary{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{font:600 14px monospace;letter-spacing:.11em;color:var(--mint);text-transform:uppercase}
+header span,small,p,code,footer{color:var(--quiet)}
+header span{margin-left:auto}
+h1{font-size:clamp(32px,6vw,50px);letter-spacing:-.045em;margin:24px 0}
+h2{display:flex;gap:16px;align-items:baseline;margin:44px 0 14px}
+small{font-size:14px;font-weight:400}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));border-radius:16px;background:#121e35;overflow:hidden}
+.metrics div{padding:22px;color:var(--quiet)}
+strong{display:block;font:600 30px/1.7 monospace;color:#fff}
+.metrics div:nth-child(3) strong{color:var(--mint)}
+.route{justify-content:space-between;padding:6px 0}
+.route code{color:var(--mint)}
+code{overflow-wrap:anywhere}
+details{border:1px solid var(--line);margin-top:12px;border-radius:14px;background:#0e1729}
+summary{cursor:pointer;list-style:none;padding:18px 24px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+";color:var(--mint)}
+details[open] summary:before{content:"−"}
+summary:hover{background:#15223b;border-radius:14px}
+summary small{margin-left:auto}
+b{font:600 14px monospace;background:#ffc57a18;color:#ffc57a;padding:5px 10px;border-radius:16px}
+.pass{background:#58e4ba19;color:var(--mint)}
+.fail{background:#ff888819;color:#ff9c9c}
+.inside{padding:0 16px 18px}
+.scroll{overflow:auto}
+svg{display:block;width:100%;min-width:780px;height:auto}
+p,footer{font-size:14px}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:14px}
+th{color:var(--quiet);font-weight:500}
+th,td{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:24px 0;margin:40px 0}
+@media(max-width:620px){main{padding:24px 14px}summary{padding:14px;gap:10px}summary small{width:100%;order:4}summary b{margin-left:auto}}
+</style>
+</head>
+<body>
+<main>
+<header>▂▆▄ &nbsp; Agent Feedback <span>Local report / {{project}}</span></header>
+<h1>Run explorer</h1>
+{{content}}
+<footer>Expand a run to see its evidence. A repeated tool path can appear across agents or versions. Counts describe observed behavior, not causality. Keep this file private.</footer>
+</main>
+</body>
+</html>

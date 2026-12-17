@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "assessments"
+  ],
+  "properties": {
+    "assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target",
+          "id",
+          "role",
+          "issue"
+        ],
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "ref",
+              "call"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,79}$"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "direct",
+              "supporting",
+              "navigation",
+              "verification",
+              "dead_end",
+              "uncertain"
+            ]
+          },
+          "issue": {
+            "type": "string",
+            "enum": [
+              "none",
+              "stale",
+              "wrong_scope",
+              "duplicate",
+              "contradiction",
+              "error",
+              "insufficient",
+              "unknown"
+            ]
+          }
+        }
+      },
+      "maxItems": 8
+    }
+  }
+}
